@@ -29,6 +29,10 @@ The repository begins with the learner-supplied course files. The following main
 | Input-variable validation | Correct `contains` to receive the allowed list and candidate as separate arguments; use `t2.micro` and `t3.micro` literals | The uploaded snapshot used comma typos and an invalid list/variable expression; learner-reported successful tests remain a separate record |
 | Input-variable provider lock | Keep the supplied AWS `~> 6.0` constraint and select the existing 6.4.0 practice baseline | Make initialization repeatable without changing the learner’s provider-major requirement |
 | Input-variable tests | Add four mocked plan runs for defaults, supported overrides, unsupported values, and the comma typo | Verify the corrected guardrail without AWS credentials, API calls, or deployment |
+| Local reinforcement | Add two separate provider-free roots without renumbering the course exercises | Preserve the course structure while documenting guided module and input practice |
+| Naming module | Reconstruct the final child output to match the supplied root call and verified plan | Preserve the observed prefix without representing a reconstructed file as the final uploaded original |
+| Inputs exercise | Publish the non-sensitive tfvars values as `.tfvars.example` and clarify the project description | Keep automatically loaded local inputs out of tracked files; preserve behavior |
+| Reinforcement tests | Add four maintainer-authored plan-only runs across the two roots | Check outputs, default override, and input rejection without AWS or apply |
 
 ## Material boundaries
 

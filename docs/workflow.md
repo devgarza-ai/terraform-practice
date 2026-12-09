@@ -6,6 +6,12 @@ Each runnable numbered folder has its own configuration and state scope. Start i
 
 If resources already exist from an earlier working directory, keep using the state that owns them or deliberately plan state adoption. A new clone is not automatically connected to infrastructure created from another state.
 
+## Provider-free reinforcement
+
+The two roots in [reinforcement](../reinforcement/README.md) use only inputs, expressions, local modules, and outputs. They require neither AWS authentication nor provider plugins. Run `terraform init -backend=false -input=false`, `terraform fmt -check -diff -recursive`, `terraform validate`, and `terraform test` from the selected root. Run tests in a clean checkout before adding local tfvars; pass the published example explicitly when checking the production-style prefix. These exercises need no apply.
+
+The following authentication, deployment, and teardown sections apply to the AWS-backed exercises.
+
 ## Authenticate locally
 
 Use a configured AWS profile or temporary environment credentials on your own machine. AWS CLI and Terraform do not automatically load a `.env` file. Saving and explicitly loading environment values are separate from ignoring the file in Git.

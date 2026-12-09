@@ -30,3 +30,7 @@ The explicit upload batches supply twenty-two source files. Filenames with numer
 The HCL overview and first runnable S3 project remain separate: one demonstrates block syntax with unresolved placeholders, while the other creates a randomly named bucket. The provider snapshot that repeats the first-S3 resources was consolidated instead of publishing duplicate resource definitions.
 
 The [review notes](review-notes.md) list the implementation changes. No credential, state, or plan file is included in this source map or repository.
+
+## Later guided reinforcement
+
+The December 8, 2026 practice is recorded separately from the earlier twenty-two-file upload batch. The [naming module](../reinforcement/module-naming/README.md) preserves the visible final root configuration and supplied child input definitions. Its final child output is reconstructed to match the observed root reference and plan. The [configuration-inputs lab](../reinforcement/configuration-inputs/README.md) is transcribed from editor and terminal evidence, with the example tfvars file and clarified project description. The new tests are maintenance additions. The original upload hashes above are unchanged; raw screenshots are not published.

@@ -17,6 +17,15 @@ This ledger distinguishes what the supplied material establishes from what repos
 
 The network recording shows `Apply complete! Resources: 3 added, 0 changed, 0 destroyed` for the internet gateway, public route table, and subnet association. The console recording shows matching routing and association information. Raw console recordings are not published here because they include account identifiers; a public demonstration requires a separate sanitized edit.
 
+## Guided local reinforcement — December 8, 2026
+
+| Exercise | Observed learner evidence | Boundary |
+| --- | --- | --- |
+| [Reusable naming module](../reinforcement/module-naming/README.md) | Initialization, formatting and validation observed; final root plan displayed `resource_prefix = "cloudops-dev-"` after guided corrections | The final child output is reconstructed to match the observed reference and result; no apply |
+| [Configuration inputs](../reinforcement/configuration-inputs/README.md) | Valid inputs produced `cloudops-prod-`; an intentional unsupported value failed validation, then the corrected plan succeeded | Transcribed from supplied evidence; no provider or AWS activity |
+
+The observed plans proposed root output changes only, not AWS resource changes. Both maintained exercises include new maintainer-authored plan-only tests. Their execution results belong to the corresponding [GitHub Actions runs](https://github.com/devgarza-ai/terraform-practice/actions/workflows/terraform-checks.yml), separate from the earlier seven-root validation ledger. Guided practice is not an independent mastery assessment.
+
 ## Configuration checks
 
 [validation-results.json](validation-results.json) records configuration checks and their evidence for seven runnable roots and their exact checked commit. Formatting uses Terraform 1.17.0. Provider lock files record selected versions, verified archive checksums, and the canonical Linux package hash. Schema results come from GitHub Actions; local checks cover formatting and repository publication inputs.

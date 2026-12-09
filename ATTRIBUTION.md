@@ -13,6 +13,10 @@ Repository preparation and validation automation were developed with AI assistan
 
 The [Pestech preview](projects/pestech-preview/README.md) is a separate guided applied project for a temporary family-business website review. Ivan Garza manually typed its Terraform configuration in WSL, then applied it and verified the live result. Its supplied deployment evidence is recorded separately from course exercise checks. Website assets, the Python SSM helper, architecture artwork, and project documentation were prepared with AI assistance. The learner-uploaded Terraform source is published with canonical filenames and formatting-only normalization; resource attribute values and the original provider lock bytes are preserved in the import record.
 
+## Guided foundations reinforcement
+
+The two [reinforcement exercises](reinforcement/README.md) are separate local guided labs typed by Ivan Garza. They are not reproduced course lessons. The maintained sources reflect supplied editor and terminal evidence; the naming module's corrected child output is reconstructed to match the observed plan. AI assistance covers guidance, source transcription or reconstruction, documentation, and plan-only regression tests.
+
 ## Technical references
 
 - [Terraform core workflow](https://developer.hashicorp.com/terraform/intro/core-workflow)

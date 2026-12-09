@@ -19,6 +19,9 @@
 | Input declarations and assignments | Exercise 08 | Distinguish a variable declaration, its assigned/default value, and its `var` reference |
 | Types and validation | Exercise 08 | Explain how a type constraint differs from a custom allowed-value condition |
 | Mocked configuration tests | Exercise 08 | Verify intended variable behavior without treating a mock plan as an AWS deployment |
+| Local module composition | [Reusable naming module](../reinforcement/module-naming/README.md) | Explain the root's source path, the child's input scope, and the parent-facing output reference |
+| Input overrides and local expressions | [Configuration inputs](../reinforcement/configuration-inputs/README.md) | Trace supplied values through an allowlist, a local expression, and a root output |
+| Negative tests and recovery | Configuration inputs reinforcement | Explain why intentionally invalid values should fail and verify that a corrected plan succeeds |
 
 ## Explain the work clearly
 

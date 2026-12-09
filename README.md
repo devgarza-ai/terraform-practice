@@ -4,9 +4,9 @@
 
 [![Terraform checks](https://github.com/devgarza-ai/terraform-practice/actions/workflows/terraform-checks.yml/badge.svg)](https://github.com/devgarza-ai/terraform-practice/actions/workflows/terraform-checks.yml)
 
-A documented collection of Terraform course exercises and applied AWS projects covering networking, S3, remote state, EC2 bootstrapping, website delivery, data-source lookups, and input variables. Each runnable exercise is an independent Terraform root with a focused learning objective and its own provider lock file.
+A documented collection of Terraform course exercises and applied AWS projects covering networking, S3, remote state, EC2 bootstrapping, website delivery, data-source lookups, and input variables. Each runnable numbered exercise is an independent Terraform root with a focused learning objective and its own provider lock file. Additional local reinforcement isolates Terraform fundamentals without cloud resources.
 
-[Exercise guide](#exercise-guide) · [Workflow](docs/workflow.md) · [Verification](docs/verification.md) · [Review notes](docs/review-notes.md) · [Attribution](ATTRIBUTION.md)
+[Exercise guide](#exercise-guide) · [Reinforcement](#guided-reinforcement) · [Workflow](docs/workflow.md) · [Verification](docs/verification.md) · [Review notes](docs/review-notes.md) · [Attribution](ATTRIBUTION.md)
 
 ## Exercise guide
 
@@ -21,6 +21,17 @@ A documented collection of Terraform course exercises and applied AWS projects c
 | **07 · AWS data sources** | Regional AMI discovery, account/Region/AZ context, tagged VPC lookup, and policy JSON generation | [Open exercise](07-data-sources/README.md) |
 | **08 · Input variables** | Typed inputs, defaults, resource references, validation, and mocked plan tests | [Open exercise](08-input-vars-local-outputs/README.md) |
 
+## Guided reinforcement
+
+Two provider-free exercises isolate how Terraform values move through a configuration and how input guardrails fail safely.
+
+| Lab | Focus | Observed plan result |
+| --- | --- | --- |
+| [Reusable naming module](reinforcement/module-naming/README.md) | Root/child modules, input boundaries, outputs | `cloudops-dev-` |
+| [Configuration inputs and guardrails](reinforcement/configuration-inputs/README.md) | Input overrides, locals, outputs, rejected input and recovery | `cloudops-prod-` |
+
+These are guided exercises, separate from the eight numbered course exercises. No AWS apply is claimed. [Open the reinforcement guide](reinforcement/README.md).
+
 ## Applied projects
 
 | Project | What I built | Evidence |
@@ -33,11 +44,11 @@ Pestech was deployed and checked on November 6, 2026, including a final Terrafor
 
 Each numbered folder has one purpose. Run Terraform from the exercise folder you intend to manage. The top-level directory is a repository index, not a deployable root.
 
-The HCL reference keeps its `.tf.example` extension because its external bucket and child module were placeholders in the supplied exercise. The validation workflow checks all seven runnable course exercises and the separate Pestech project. Pestech uses Terraform 1.17.1 to match its supplied version constraint; the existing course checks retain 1.17.0.
+The HCL reference keeps its `.tf.example` extension because its external bucket and child module were placeholders in the supplied exercise. The validation workflow checks all seven runnable course exercises, the separate Pestech project, and both provider-free reinforcement roots. Pestech uses Terraform 1.17.1 to match its supplied version constraint; the existing course checks retain 1.17.0.
 
 ## Work locally
 
-Use Terraform **1.17.x**, an AWS identity with appropriate permissions, and an isolated learning environment. Credentials belong in a local profile or environment, outside this repository.
+Use Terraform **1.17.x** in an isolated learning environment. AWS-backed exercises require an appropriate AWS identity for plans and deployments; credentials belong in a local profile or environment, outside this repository. The reinforcement roots have no AWS dependencies or provider lock files.
 
 Start with a configuration-only check:
 
@@ -60,7 +71,7 @@ These are course-based practice exercises. The separate [Resilient AWS CloudOps 
 
 ## Automation
 
-The [Terraform checks workflow](.github/workflows/terraform-checks.yml) runs repository checks, formatting checks, backend-free initialization, and validation, plus mocked input-variable plan tests. It uses read-only repository permissions and does not request AWS credentials. The workflow's action versions are pinned to reviewed commits.
+The [Terraform checks workflow](.github/workflows/terraform-checks.yml) runs repository checks, formatting checks, backend-free initialization, and validation, plus mocked input-variable plan tests and provider-free reinforcement plan tests. It uses read-only repository permissions and does not request AWS credentials. The workflow's action versions are pinned to reviewed commits.
 
 ## Repository guide
 
@@ -74,8 +85,12 @@ The [Terraform checks workflow](.github/workflows/terraform-checks.yml) runs rep
 | [scripts/check_repository.py](scripts/check_repository.py) | Repository structure, local links, and publication checks |
 | [ATTRIBUTION.md](ATTRIBUTION.md) | Course provenance and implementation context |
 
+## Related portfolio
+
+[Cloud engineering foundations](https://github.com/devgarza-ai/git-practice) · [AWS Cloud Labs](https://github.com/devgarza-ai/aws-cloud-labs) · [Python Cloud Resource Lab](https://github.com/devgarza-ai/python-cloud-resource-lab) · [Resilient AWS CloudOps Web Service](https://github.com/devgarza-ai/aws-resilient-cloudops-service)
+
 ## Ownership
 
-Ivan Garza typed and adapted the course exercises while learning Terraform, and manually typed the Pestech preview configuration during guided practice. Repository organization, documentation, validation automation, website assets, the preview deployment helper, and the maintenance changes described in the review notes were prepared with AI assistance. Demonstrated outcomes are distinguished from planned work and professional employment experience.
+Ivan Garza typed and adapted the course exercises while learning Terraform, and manually typed the Pestech preview and local reinforcement configurations during guided practice. The reinforcement READMEs identify reconstructed or adapted files and maintainer-authored tests. Repository organization, documentation, validation automation, website assets, the preview deployment helper, and the maintenance changes described in the review notes were prepared with AI assistance. Demonstrated outcomes are distinguished from planned work and professional employment experience.
 
 [GitHub](https://github.com/devgarza-ai) · [LinkedIn](https://www.linkedin.com/in/ivan-garza-cloud/)
